@@ -1,0 +1,10 @@
+# Normalise line endings: LF in the repo, native in working copies.
+* text=auto
+
+# Treat these as binary (never touch their bytes / no diff noise).
+*.jpg   binary
+*.jpeg  binary
+*.png   binary
+*.webp  binary
+*.avif  binary
+*.ico   binary
