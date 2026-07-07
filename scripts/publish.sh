@@ -75,9 +75,13 @@ fi
 
 # --- Configure GitHub Actions variables & secrets -------------------------
 echo "Setting GitHub Actions variables..."
-gh variable set AWS_REGION                 --body "$AWS_REGION"
-gh variable set S3_BUCKET                   --body "$S3_BUCKET"
-gh variable set CLOUDFRONT_DISTRIBUTION_ID  --body "${CLOUDFRONT_DISTRIBUTION_ID:-}"
+gh variable set AWS_REGION --body "$AWS_REGION"
+gh variable set S3_BUCKET  --body "$S3_BUCKET"
+if [[ -n "${CLOUDFRONT_DISTRIBUTION_ID:-}" ]]; then
+  gh variable set CLOUDFRONT_DISTRIBUTION_ID --body "$CLOUDFRONT_DISTRIBUTION_ID"
+else
+  echo "  CLOUDFRONT_DISTRIBUTION_ID is blank — skipping (CloudFront invalidation will be skipped)."
+fi
 
 if [[ -n "${AWS_ACCESS_KEY_ID:-}" && -n "${AWS_SECRET_ACCESS_KEY:-}" ]]; then
   echo "Setting GitHub Actions secrets..."
