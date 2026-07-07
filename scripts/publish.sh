@@ -46,8 +46,10 @@ if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   git init -b main -q
 fi
 REPO_ROOT="$(git rev-parse --show-toplevel)"
-if [[ "$REPO_ROOT" != "$PROJECT_DIR" ]]; then
-  echo "ERROR: git's repo root is '$REPO_ROOT', not this project folder." >&2
+# Compare by directory identity (-ef), not string, so Windows vs MSYS path
+# spellings (C:/... vs /c/...) don't cause a false mismatch.
+if [[ ! "$REPO_ROOT" -ef "$PROJECT_DIR" ]]; then
+  echo "ERROR: git's repo root is '$REPO_ROOT', not this project folder ('$PROJECT_DIR')." >&2
   echo "       Refusing to run so we don't stage files outside the project." >&2
   echo "       Fix: remove the stray outer repo, or run 'git init' here." >&2
   exit 1
